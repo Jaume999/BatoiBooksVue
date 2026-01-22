@@ -1,0 +1,62 @@
+import { defineStore } from 'pinia';
+import api from '@/services/api';
+
+export const useBookStore = defineStore('bookStore', {
+  state: () => ({
+    books: [],
+    modules: [],
+    messages: []
+  }),
+  getters: {
+    totalBooks: (state) => state.books.length,
+    totalPrice: (state) => state.books.reduce((acc, b) => acc + (Number(b.price) || 0), 0).toFixed(2),
+    // Función para obtener el nombre del módulo por su código
+    getModuleTitle: (state) => (idModule) => {
+      const mod = state.modules.find(m => m.code === idModule);
+      return mod ? mod.cliteral : `Módulo ${idModule}`;
+    }
+  },
+  actions: {
+    async fetchBooks() {
+      try {
+        // Cargamos libros y módulos a la vez
+        const [booksRes, modulesRes] = await Promise.all([
+          api.get('/books'),
+          api.get('/modules')
+        ]);
+        this.books = booksRes.data;
+        this.modules = modulesRes.data;
+        this.addMessage("Data fetched successfully", "success");
+      } catch (e) {
+        this.addMessage("Error fetching data", "error");
+      }
+    },
+    async addBook(book) {
+      try {
+        const response = await api.post('/books', book);
+        this.books.push(response.data);
+        this.addMessage("Libro añadido correctamente", "success");
+      } catch (e) {
+        this.addMessage("Error al añadir libro", "error");
+      }
+    },
+    async deleteBook(id) {
+      const book = this.books.find(b => b.id === id);
+      if (confirm(`¿Deseas borrar el libro con ID: ${id} del módulo: ${book.idModule}?`)) {
+        try {
+          await api.delete(`/books/${id}`);
+          this.books = this.books.filter(b => b.id !== id);
+          this.addMessage("Libro eliminado", "info");
+        } catch (e) {
+          this.addMessage("Error al eliminar", "error");
+        }
+      }
+    },
+    addMessage(text, type) {
+      this.messages.push({ id: Date.now(), text, type });
+    },
+    removeMessage(id) {
+      this.messages = this.messages.filter(m => m.id !== id);
+    }
+  }
+});
