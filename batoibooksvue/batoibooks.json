@@ -2197,6 +2197,18 @@
       "comments": "",
       "soldDate": "",
       "id": "10"
+    },
+    {
+      "id": "ea01",
+      "idModule": "0515",
+      "publisher": "hola",
+      "price": 10,
+      "pages": 2,
+      "status": "good",
+      "soldDate": "",
+      "photo": "",
+      "comments": "",
+      "idUser": 2
     }
   ]
 }

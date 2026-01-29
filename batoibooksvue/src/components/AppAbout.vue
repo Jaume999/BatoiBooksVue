@@ -5,9 +5,6 @@
   </section>
 </template>
 
-<script setup>
-</script>
-
 <style scoped>
 .about {
   padding: 20px;
