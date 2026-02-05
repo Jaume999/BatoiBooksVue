@@ -3,7 +3,6 @@
     <div class="books-grid">
       <BookItem v-for="book in store.books" :key="book.id" :book="book" />
     </div>
-    
     <div class="summary">
       <p>Total de libros: {{ store.totalBooks }}</p>
       <p>Importe total: {{ store.totalPrice }} €</p>
@@ -17,7 +16,9 @@ import { useBookStore } from '@/stores/bookStore';
 import BookItem from './BookItem.vue';
 
 const store = useBookStore();
-onMounted(() => store.fetchBooks());
+onMounted(() => {
+  if (store.books.length === 0) store.fetchBooks();
+});
 </script>
 
 <style scoped>

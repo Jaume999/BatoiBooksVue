@@ -24,16 +24,14 @@
         </div>
       </div>
       
-      <button type="submit" class="btn-submit">
-        {{ isEditing ? 'Modificar' : 'Añadir' }}
-      </button>
-      <button type="button" @click="handleReset">Reset</button>
+      <button type="submit" class="btn-submit">{{ isEditing ? 'Modificar' : 'Añadir' }}</button>
+      <button type="button" @click="handleReset" style="margin-left: 10px;">Reset</button>
     </form>
   </section>
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, watch } from 'vue';
 import { useBookStore } from '@/stores/bookStore';
 import { useRoute, useRouter } from 'vue-router';
 
@@ -41,29 +39,25 @@ const store = useBookStore();
 const route = useRoute();
 const router = useRouter();
 
-// Comprobamos si hay un ID en la ruta
 const isEditing = computed(() => !!route.params.id);
 
-const form = ref({
-  idModule: '0612',
-  publisher: '',
-  price: 0,
-  pages: 0,
-  status: 'good',
-  soldDate: '',
-  photo: '',
-  comments: '',
-  idUser: 2
-});
+const defaultForm = {
+  idModule: '0612', publisher: '', price: 0, pages: 0, status: 'good', idUser: 2
+};
 
-onMounted(() => {
+const form = ref({ ...defaultForm });
+
+const loadForm = () => {
   if (isEditing.value) {
-    const libroExistente = store.getBookById(route.params.id);
-    if (libroExistente) {
-      form.value = { ...libroExistente };
-    }
+    const libro = store.getBookById(route.params.id);
+    if (libro) form.value = { ...libro };
+  } else {
+    form.value = { ...defaultForm };
   }
-});
+};
+
+onMounted(() => loadForm());
+watch(() => route.params.id, () => loadForm());
 
 const handleSubmit = async () => {
   if (isEditing.value) {
@@ -71,25 +65,16 @@ const handleSubmit = async () => {
   } else {
     await store.addBook({ ...form.value });
   }
-  // Al terminar, volvemos a la lista de libros
   router.push('/');
 };
 
-const handleReset = () => {
-  if (isEditing.value) {
-    const original = store.getBookById(route.params.id);
-    form.value = { ...original };
-  } else {
-    form.value = { idModule: '0612', publisher: '', price: 0, pages: 0, status: 'good', idUser: 2 };
-  }
-};
+const handleReset = () => loadForm();
 </script>
 
 <style scoped>
-.add-book { margin-top: 30px; }
+.add-book { margin-top: 30px; background-color: white; }
 .field { margin-bottom: 10px; display: flex; align-items: center; }
 .field label { width: 100px; }
 .radios { display: flex; gap: 10px; }
 .btn-submit { margin-top: 10px; padding: 5px 15px; cursor: pointer; }
-button { margin-right: 10px; }
 </style>

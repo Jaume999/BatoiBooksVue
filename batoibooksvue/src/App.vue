@@ -6,6 +6,7 @@
 
     <AppMenu />
     <AppMessages />
+
     <router-view></router-view>
   </div>
 </template>
@@ -16,15 +17,18 @@ import AppMessages from './components/AppMessages.vue';
 </script>
 
 <style>
-body {
-  background-color: white;
-  color: black;
+/* Forzamos el fondo blanco en toda la aplicación */
+html, body {
+  background-color: white !important;
+  color: black !important;
   margin: 0;
   padding: 20px;
   font-family: sans-serif;
 }
+
 .container {
   max-width: 1000px;
   margin: auto;
+  background-color: white;
 }
 </style>

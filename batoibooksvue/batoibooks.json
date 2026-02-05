@@ -2199,15 +2199,12 @@
       "id": "10"
     },
     {
-      "id": "ea01",
-      "idModule": "0515",
-      "publisher": "hola",
-      "price": 10,
+      "id": "3940",
+      "idModule": "0612",
+      "publisher": "hggkkkkk",
+      "price": 12,
       "pages": 2,
-      "status": "good",
-      "soldDate": "",
-      "photo": "",
-      "comments": "",
+      "status": "new",
       "idUser": 2
     }
   ]

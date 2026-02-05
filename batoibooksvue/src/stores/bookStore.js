@@ -14,7 +14,6 @@ export const useBookStore = defineStore('bookStore', {
       const mod = state.modules.find(m => m.code === idModule);
       return mod ? mod.cliteral : `Módulo ${idModule}`;
     },
-    // Getter para buscar un libro por su ID
     getBookById: (state) => (id) => {
       return state.books.find(b => b.id == id);
     }
@@ -46,13 +45,12 @@ export const useBookStore = defineStore('bookStore', {
         await api.put(`/books/${book.id}`, book);
         const index = this.books.findIndex(b => b.id === book.id);
         if (index !== -1) this.books[index] = book;
-        this.addMessage("Libro actualizado correctamente", "success");
+        this.addMessage("Libro modificado correctamente", "success");
       } catch (e) {
-        this.addMessage("Error al actualizar libro", "error");
+        this.addMessage("Error al modificar libro", "error");
       }
     },
     async deleteBook(id) {
-      const book = this.books.find(b => b.id === id);
       if (confirm(`¿Deseas borrar el libro con ID: ${id}?`)) {
         try {
           await api.delete(`/books/${id}`);
